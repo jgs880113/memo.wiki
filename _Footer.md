@@ -42,5 +42,26 @@ WHERE A <= (SELECT A FROM orders ORDER BY A DESC LIMIT 1 OFFSET 100000)
 ORDER BY A DESC, B DESC, C DESC LIMIT 10;
 ✔ 이 방식은 OFFSET을 피하고, 필요한 데이터만 가져오기 때문에 성능이 향상됨!
 
+🔥 5. Ignite SQL Engine 성능 최적화 옵션 활용
+Apache Ignite는 쿼리 실행을 최적화하는 여러 가지 설정을 제공해.
+다음 설정을 추가하면 ORDER BY 속도가 개선될 가능성이 있음.
 
+✅ 1. queryParallelism 설정
+
+sql
+복사
+편집
+WITH "queryParallelism=4"
+✔ queryParallelism 값을 2~4 정도로 설정하면, 쿼리를 병렬 실행하여 성능 향상 가능
+
+✅ 2. distributedJoins 활성화 → 분산 환경에서 성능 최적화
+
+sql
+복사
+편집
+SELECT * FROM orders 
+ORDER BY A DESC, B DESC, C DESC 
+LIMIT 10 
+SET ENABLE_DISTRIBUTED_JOINS=TRUE;
+✔ Ignite가 데이터를 분산 처리할 때 더 최적화된 방식으로 정렬을 수행
 
