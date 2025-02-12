@@ -1,3 +1,5 @@
+TEST테이블
+
 CREATE TABLE TEST
 (
     TMSTART String,
@@ -8,7 +10,6 @@ CREATE TABLE TEST
     DIP String,
     COUNT String,
     
-    -- 기존 인덱스
     INDEX idx_dt OCCR_DT TYPE set(1000) GRANULARITY 4,
     INDEX idx_title STRTITLE TYPE set(1000) GRANULARITY 4,
     INDEX idx_tmstart_tm OCCR_DT, TMSTART TYPE set(1000) GRANULARITY 4,
